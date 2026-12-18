@@ -1,6 +1,8 @@
-# Cravings
+# Pausa
 
 A private web app for logging cravings: what you want, how strong it is, and a few sentences about what's going on. It records the date and time, shows trends on the home screen, and has small distractions (a breathing exercise for now).
+
+**Live at https://javijv4.github.io/pausa/**. Pushing to `main` redeploys automatically through GitHub Pages.
 
 Your data is stored **only on your phone** (in the browser's IndexedDB). There's no server and no account.
 
@@ -45,7 +47,7 @@ Settings (⋯ on the home screen) → **Export backup** saves a `.json` file to 
 
 ## Updating the app
 
-After you change any file, bump `VERSION` in `sw.js` (for example `cravings-v2`) and redeploy. The phone picks up the new version the next time you open the app after that (it may take two opens).
+After you change any file, bump `VERSION` in `sw.js` (for example `pausa-v5`) and redeploy. The phone picks up the new version the next time you open the app after that (it may take two opens).
 
 ## Adding a game
 

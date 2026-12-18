@@ -3,7 +3,7 @@
 /* =========================================================
    Storage (IndexedDB) — all data stays on this device
    ========================================================= */
-const DB_NAME = 'cravings';
+const DB_NAME = 'cravings';   // keep this name: changing it would hide existing entries
 const STORE = 'entries';
 let dbPromise;
 
@@ -476,11 +476,11 @@ function renderSettings() {
 }
 
 $('#export').addEventListener('click', () => {
-  const data = { app: 'cravings', version: 1, exportedAt: new Date().toISOString(), entries };
+  const data = { app: 'pausa', version: 1, exportedAt: new Date().toISOString(), entries };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `cravings-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  a.download = `pausa-backup-${new Date().toISOString().slice(0, 10)}.json`;
   document.body.appendChild(a);
   a.click();
   a.remove();

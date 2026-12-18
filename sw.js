@@ -1,6 +1,6 @@
 // Offline support: serve the app from cache, refresh the cache in the background.
 // Bump VERSION when you change files so old caches get cleared.
-const VERSION = 'cravings-v3';
+const VERSION = 'pausa-v4';
 const ASSETS = [
   './',
   'index.html',

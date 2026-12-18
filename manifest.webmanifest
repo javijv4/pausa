@@ -1,6 +1,6 @@
 {
-  "name": "Cravings",
-  "short_name": "Cravings",
+  "name": "Pausa",
+  "short_name": "Pausa",
   "description": "A private log for cravings, with trends and small distractions.",
   "start_url": "./",
   "scope": "./",
