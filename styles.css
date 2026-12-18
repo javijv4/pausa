@@ -1,54 +1,30 @@
 :root {
-  /* Palette: #ffffff · #7bcdff · #72a9e4 */
-  --white: #ffffff;
-  --sky: #7bcdff;
-  --blue: #72a9e4;
-  --coral: #ff8a6b;   /* accent: warm complement to the blues */
+  /* Palette: #fdfdfd (background) · #409bbe (blue) · #efea6e (yellow accent) */
+  --white: #fdfdfd;
+  --blue: #409bbe;
+  --sky: #74b9d4;          /* lighter tint of the blue, for gradients */
+  --yellow: #efea6e;
 
-  --bg: #f2f8fe;
-  --surface: var(--white);
-  --surface-2: #e2f0fb;
-  --text: #12263a;
-  --muted: #56687a;
-  --border: #d3e4f2;
+  --bg: var(--white);
+  --surface: #ffffff;
+  --surface-2: #eef5f8;
+  --text: #13303d;
+  --muted: #5a6f79;
+  --border: #e2ecf0;
   --accent: var(--blue);
-  --accent-press: #5e96d3;
+  --accent-press: #3588a8;
   --accent-grad: linear-gradient(135deg, var(--sky) 0%, var(--blue) 100%);
-  --on-accent: #0d2740;
-  --bar: #b3dcfa;
-  --bar-peak: var(--coral);
-  --pop: var(--coral);
-  --pop-soft: #ffe7df;
-  --on-pop-soft: #7a2e17;
+  --on-accent: #0c2733;
+  --bar: #cde4ee;
+  --bar-peak: var(--blue);
+  --pop: var(--yellow);
+  --on-pop: #3b3800;
+  --pop-soft: #fcfadf;
   --good: #23784f;
   --bad: #b8522a;
   --danger: #b3412f;
-  --shadow: 0 8px 24px rgb(40 100 170 / 0.18);
-  color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0d1520;
-    --surface: #152030;
-    --surface-2: #1e2c3f;
-    --text: #eaf4ff;
-    --muted: #93a8be;
-    --border: #253649;
-    --accent: var(--sky);
-    --accent-press: #63bdf4;
-    --on-accent: #0b2236;
-    --bar: #23405e;
-    --bar-peak: #ff9c80;
-    --pop: #ff9c80;
-    --pop-soft: #3b2622;
-    --on-pop-soft: #ffc9b8;
-    --good: #6cc792;
-    --bad: #e39a6f;
-    --danger: #ec8a78;
-    --shadow: 0 6px 20px rgb(0 0 0 / 0.35);
-    color-scheme: dark;
-  }
+  --shadow: 0 8px 24px rgb(30 90 120 / 0.16);
+  color-scheme: light;   /* always light: white background by choice */
 }
 
 * { box-sizing: border-box; }
@@ -131,7 +107,7 @@ h1, h2, h3 { line-height: 1.2; }
 .btn:disabled { opacity: 0.4; }
 .btn.secondary { background: var(--surface-2); color: var(--text); }
 .btn.secondary:active { background: var(--border); }
-.btn.distract-btn { margin-bottom: 4px; background: var(--pop-soft); color: var(--on-pop-soft); }
+.btn.distract-btn { margin-bottom: 4px; background: var(--pop); color: var(--on-pop); }
 .btn.distract-btn:active { filter: brightness(0.95); }
 
 .text-btn {
@@ -176,7 +152,8 @@ h1, h2, h3 { line-height: 1.2; }
 
 .insights { margin: 0; padding-left: 1.1em; }
 .insights li { margin: 4px 0; }
-.insights li::marker { color: var(--pop); }
+.insights li::marker { color: var(--accent); }
+.card:has(.insights) { background: var(--pop-soft); border-color: var(--pop); }
 
 /* ---------- Bar charts ---------- */
 .bars, .bar-labels {
@@ -261,10 +238,10 @@ textarea { resize: vertical; min-height: 180px; line-height: 1.5; }
 .done-check {
   width: 76px; height: 76px; margin: 0 auto;
   border-radius: 50%;
-  background: var(--accent-grad);
+  background: var(--pop);
   display: grid; place-items: center;
 }
-.done-check svg { width: 40px; height: 40px; fill: none; stroke: var(--on-accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.done-check svg { width: 40px; height: 40px; fill: none; stroke: var(--on-pop); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 .done-tip { margin: 20px 4px 24px; font-size: 1.05rem; }
 
 /* ---------- Games list ---------- */
@@ -287,7 +264,7 @@ textarea { resize: vertical; min-height: 180px; line-height: 1.5; }
 .entry-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .entry-time { color: var(--muted); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
 .entry-what { font-weight: 650; flex: 1; }
-.dots { color: var(--pop); letter-spacing: 1px; font-size: 0.75rem; }
+.dots { color: var(--accent); letter-spacing: 1px; font-size: 0.75rem; }
 .entry-note { margin: 8px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .entry-actions { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
 .entry-actions .text-btn { margin-left: auto; }
@@ -312,7 +289,7 @@ textarea { resize: vertical; min-height: 180px; line-height: 1.5; }
 .seg button { border: 0; background: transparent; border-radius: 9px; padding: 8px 14px; min-height: 40px; font-size: 0.92rem; }
 .seg button.on { background: var(--surface); box-shadow: 0 1px 3px rgb(0 0 0 / 0.12); font-weight: 600; }
 .breath-area { position: relative; width: min(78vw, 320px); aspect-ratio: 1; margin: 28px auto 12px; }
-.breath-ring { position: absolute; inset: 0; border-radius: 50%; border: 2px dashed var(--pop); opacity: 0.6; }
+.breath-ring { position: absolute; inset: 0; border-radius: 50%; border: 2px dashed var(--pop); }
 .breath-circle {
   position: absolute; inset: 0;
   border-radius: 50%;
