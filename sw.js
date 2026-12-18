@@ -1,12 +1,14 @@
 // Offline support: serve the app from cache, refresh the cache in the background.
 // Bump VERSION when you change files so old caches get cleared.
-const VERSION = 'pausa-v5';
+const VERSION = 'pausa-v6';
 const ASSETS = [
   './',
   'index.html',
   'styles.css',
   'app.js',
   'games/breathing.js',
+  'games/pathways-puzzles.js',
+  'games/pathways.js',
   'manifest.webmanifest',
   'icons/icon.svg',
   'icons/icon-192.png',

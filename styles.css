@@ -302,3 +302,21 @@ textarea { resize: vertical; min-height: 180px; line-height: 1.5; }
 .breath-phase { font-size: 1.3rem; font-weight: 650; }
 .breath-count { font-size: 2.2rem; font-weight: 700; font-variant-numeric: tabular-nums; min-height: 1.2em; }
 .breath-cycles { min-height: 1.4em; }
+
+/* ---------- Game: pathways ---------- */
+.pw { text-align: center; }
+.pw-info { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 14px 2px 8px; font-size: 0.9rem; flex-wrap: wrap; }
+.pw-status { font-weight: 600; }
+.pw-board canvas {
+  display: block;
+  margin: 0 auto;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.06);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.pw-solved { display: flex; flex-direction: column; gap: 2px; margin-top: 14px; padding: 12px; border-radius: 14px; background: var(--pop-soft); border: 1px solid var(--pop); }
+.pw-solved strong { font-size: 1.2rem; }
+.pw-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }

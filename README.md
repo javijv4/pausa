@@ -14,6 +14,9 @@ Your data is stored **only on your phone** (in the browser's IndexedDB). There's
 | `styles.css` | Look and feel (light and dark mode) |
 | `app.js` | Storage, logging flow, trends, history, export/import |
 | `games/breathing.js` | Breathing game; copy this pattern to add more games |
+| `games/pathways.js` | Pathways puzzle: connect matching dots, fill every square |
+| `games/pathways-puzzles.js` | The puzzles (generated, each with exactly one solution) |
+| `tools/make_pathways.py` | Generates more Pathways puzzles |
 | `sw.js` | Makes it work offline |
 | `manifest.webmanifest`, `icons/` | Lets Android install it as an app |
 
@@ -54,3 +57,11 @@ After you change any file, bump `VERSION` in `sw.js` (for example `pausa-v5`) an
 1. Create `games/yourgame.js` that pushes `{ id, name, description, start(stage, { exit }) }` onto `window.CravingGames`. `start` draws into `stage` and returns a cleanup function.
 2. Add `<script src="games/yourgame.js"></script>` in `index.html` before `app.js`.
 3. Add the file to `ASSETS` in `sw.js`.
+
+## More Pathways puzzles
+
+```bash
+python3 tools/make_pathways.py 80 > games/pathways-puzzles.js
+```
+
+The number is puzzles per board size. 8×8 is the slowest, about 3 seconds per puzzle. Bump `VERSION` in `sw.js` afterwards.
