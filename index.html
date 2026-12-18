@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f2f8fe" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1520" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="A private log for cravings, with trends and small distractions.">
+  <title>Cravings</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app">
+
+  <!-- HOME -->
+  <section id="view-home" class="view">
+    <header class="top">
+      <h1>Cravings</h1>
+      <button class="icon-btn" data-nav="history" aria-label="History">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      </button>
+      <button class="icon-btn" data-nav="settings" aria-label="Settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>
+      </button>
+    </header>
+
+    <button id="btn-craving" class="big-btn">
+      I'm having a craving
+      <span class="big-btn-sub">Tap to log it</span>
+    </button>
+    <button class="btn secondary distract-btn" data-nav="games">Just distract me</button>
+
+    <p id="since-last" class="muted center"></p>
+    <div id="trends"></div>
+  </section>
+
+  <!-- LOG FLOW -->
+  <section id="view-log" class="view" hidden>
+    <header class="top">
+      <button class="icon-btn" id="log-back" aria-label="Back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="progress" aria-hidden="true"><span></span><span></span><span></span></div>
+      <button class="icon-btn" id="log-cancel" aria-label="Cancel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+
+    <div class="step" data-step="0">
+      <h2 class="question">What do you want right now?</h2>
+      <input id="custom-what" type="text" maxlength="60" placeholder="e.g. something sweet" autocomplete="off" enterkeyhint="next" aria-label="What do you want right now?">
+      <button class="btn" id="what-next" disabled>Next</button>
+    </div>
+
+    <div class="step" data-step="1" hidden>
+      <h2 class="question">How strong is it?</h2>
+      <div id="intensity" class="intensity"></div>
+      <div class="intensity-legend muted"><span>Mild</span><span>Overwhelming</span></div>
+      <button class="btn secondary" id="intensity-skip">Skip</button>
+    </div>
+
+    <div class="step" data-step="2" hidden>
+      <h2 class="question">What are you doing now?</h2>
+      <textarea id="note" rows="7" placeholder="Right now I…"></textarea>
+      <button class="btn" id="save">Save</button>
+    </div>
+  </section>
+
+  <!-- DONE -->
+  <section id="view-done" class="view" hidden>
+    <div class="done">
+      <div class="done-check" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+      </div>
+      <h2>Logged</h2>
+      <p id="done-time" class="muted"></p>
+      <p class="done-tip">A craving usually peaks and fades within 15 to 20 minutes. You don't have to act on it.</p>
+      <button class="btn" data-nav="games">Distract me</button>
+      <button class="btn secondary" data-home>Back home</button>
+    </div>
+  </section>
+
+  <!-- GAMES LIST -->
+  <section id="view-games" class="view" hidden>
+    <header class="top">
+      <button class="icon-btn" data-back aria-label="Back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <h2>Distract me</h2>
+    </header>
+    <div id="games-list"></div>
+  </section>
+
+  <!-- GAME -->
+  <section id="view-game" class="view" hidden>
+    <header class="top">
+      <button class="icon-btn" data-back aria-label="Back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <h2 id="game-title"></h2>
+    </header>
+    <div id="game-stage"></div>
+  </section>
+
+  <!-- HISTORY -->
+  <section id="view-history" class="view" hidden>
+    <header class="top">
+      <button class="icon-btn" data-back aria-label="Back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <h2>History</h2>
+    </header>
+    <div id="history-list"></div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="view-settings" class="view" hidden>
+    <header class="top">
+      <button class="icon-btn" data-back aria-label="Back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <h2>Settings</h2>
+    </header>
+    <div class="card">
+      <h3>Your data</h3>
+      <p class="muted">Everything is stored only on this phone, in this browser. Export a backup now and then. If the browser's site data is cleared, your history goes with it.</p>
+      <p id="data-count" class="muted"></p>
+      <button class="btn" id="export">Export backup</button>
+      <button class="btn secondary" id="import-btn">Import backup</button>
+      <input id="import-file" type="file" accept="application/json,.json" hidden>
+    </div>
+  </section>
+
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="games/breathing.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
